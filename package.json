@@ -1,0 +1,59 @@
+{
+  "name": "@argszero/dsh-im-workspace-attach",
+  "version": "0.1.0",
+  "description": "Attaches sessions that were created in a registered workspace directory to that workspace, so they stop showing up as Ungrouped. The IM dispatcher creates its sessions with the dispatch.cwd, and the workspace registry only groups a session when something calls attachSession(); the IM path never does (discussion #16337). This plugin listens to session/created, resolves the session header's cwd through ctx.workspaceRegistry.resolveByPath(), and calls attachSession() on the match — the same pattern the schedule runtime uses. Sessions with origin subagent or side are skipped, archived sessions are skipped, and an observe mode reports what would be attached without touching anything. Zero runtime dependencies, fail-open, mode attach | observe | off. Mitigation only; the core fix (dsh-im calling attachSession, or workspace membership derived from the session header's cwd) belongs upstream.",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/index.d.ts",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/argszero/dsh-im-workspace-attach.git"
+  },
+  "homepage": "https://github.com/argszero/dsh-im-workspace-attach#readme",
+  "bugs": {
+    "url": "https://github.com/argszero/dsh-im-workspace-attach/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "workspace",
+    "im",
+    "session",
+    "attach"
+  ],
+  "scripts": {
+    "test": "node --test \"test/*.spec.mjs\""
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24",
+    "dsh": ">=0.3.0-rc.1 <0.4.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.2.0 <5"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.1"
+  }
+}

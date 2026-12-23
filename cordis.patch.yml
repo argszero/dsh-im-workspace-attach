@@ -1,0 +1,5 @@
+# One row: the plugin listens to session/created and attaches the session to the
+# workspace whose path matches the session header's cwd.
+- insert:
+    - id: im-workspace-attach
+      name: '@argszero/dsh-im-workspace-attach'
